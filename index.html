@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freehand Demo</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem; line-height: 1.6; }
+    .card { border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; background: #fafafa; }
+    code { background: #f0f0f0; padding: 0.2rem 0.4rem; border-radius: 4px; }
+    pre { background: #1e1e1e; color: #d4d4d4; padding: 1rem; border-radius: 8px; overflow-x: auto; }
+    h1, h2 { color: #1a1a1a; }
+    .badge { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.875rem; margin: 0.25rem; }
+  </style>
+</head>
+<body>
+  <h1>🤖 Freehand Demo</h1>
+  <p>Microsoft Freehand agent harness running on Windows via WSL2 with NVIDIA NIM API.</p>
+  
+  <div class="card">
+    <h2>Quick Test</h2>
+    <p>Run a freehand task from your browser (requires WSL2 backend):</p>
+    <pre><code>./freehand-test.sh "run test.sh and tell me the output"</code></pre>
+  </div>
+
+  <div class="card">
+    <h2>Components</h2>
+    <span class="badge">Freehand 0.1.5</span>
+    <span class="badge">WSL2 Ubuntu 24.04</span>
+    <span class="badge">NVIDIA NIM API</span>
+    <span class="badge">moonshotai/kimi-k3.1-pro</span>
+  </div>
+
+  <div class="card">
+    <h2>Setup</h2>
+    <ol>
+      <li>Install WSL2: <code>wsl --install -d Ubuntu</code></li>
+      <li>Install freehand in WSL: <code>curl -LsSf https://raw.githubusercontent.com/microsoft/FreeHand/main/install.sh | sh</code></li>
+      <li>Set NVIDIA API key: <code>export NVIDIA_API_KEY="your-key"</code></li>
+      <li>Run: <code>freehand --provider openai-chat --api-base https://integrate.api.nvidia.com/v1 --api-key-env NVIDIA_API_KEY --model moonshotai/kimi-k3.1-pro -p "your task"</code></li>
+    </ol>
+  </div>
+</body>
+</html>
